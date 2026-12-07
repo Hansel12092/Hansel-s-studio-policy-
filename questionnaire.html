@@ -56,7 +56,6 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .submit { border: 2px solid var(--accent); }
 .submit p { margin: 0 0 14px; }
 .sign { font-family: var(--display); font-size: 1.15rem; margin: 0; }
-.hp { position: absolute; left: -9999px; }
 [hidden] { display: none !important; }
 @media (max-width: 520px) {
   .sec { padding: 18px 16px; }
@@ -77,12 +76,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 <main>
   <div class="wrap">
-  <!-- tanghansel@gmail.com: the address FormSubmit sends answers to. The first submission sends a one-time confirmation email to it. -->
-  <form id="qform" class="grid" action="https://formsubmit.co/tanghansel@gmail.com" method="POST">
-    <input type="hidden" name="_subject" id="subject" value="First lesson questionnaire">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" id="next" value="">
-
+  <form id="qform" class="grid">
     <fieldset class="sec">
       <h2><span class="num">1</span>About your child</h2>
       <div class="row">
@@ -91,7 +85,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
       </div>
       <div class="row">
         <div class="q"><label for="parent">Parent name <span class="req">*</span></label><input type="text" id="parent" name="Parent name" required></div>
-        <div class="q"><label for="email">Parent email <span class="req">*</span></label><input type="email" id="email" name="email" required></div>
+        <div class="q"><label for="email">Parent email <span class="req">*</span></label><input type="email" id="email" name="Parent email" required></div>
       </div>
       <div class="q"><label for="q1a">Has your child played an instrument or taken music lessons before? What, and for how long?</label><textarea id="q1a" name="Previous music experience"></textarea></div>
       <div class="q"><label for="q1b">What other activities fill their week (sports, tutoring, clubs)?</label><textarea id="q1b" name="Other activities"></textarea></div>
@@ -195,30 +189,36 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
     <section class="sec submit">
       <p>Thank you for taking the time. I read every answer before the first lesson.</p>
-      <button type="submit">Send my answers</button>
+      <button type="submit" id="send">Send my answers</button>
+      <p class="note" id="err" hidden role="alert"></p>
     </section>
   </form>
 
   <section class="sec submit" id="thanks" hidden>
     <h2>Thank you</h2>
-    <p>Your answers are on their way to me. I'll bring them to our first lesson.</p>
+    <p>Your answers have been sent. I'll bring them to our first lesson.</p>
     <p class="sign">Hansel</p>
   </section>
   </div>
 </main>
 <script>
 (function () {
+  // Google Apps Script web app URL (Deploy > Web app). Answers go to Hansel's Google Sheet and email.
+  var SCRIPT_URL = "PASTE_WEB_APP_URL_HERE";
   var form = document.getElementById("qform");
   var thanks = document.getElementById("thanks");
-  var base = location.href.split("?")[0].split("#")[0];
-  document.getElementById("next").value = base + "?sent=1";
-  if (new URLSearchParams(location.search).get("sent") === "1") {
-    form.hidden = true;
-    thanks.hidden = false;
-  }
-  form.addEventListener("submit", function () {
-    var name = document.getElementById("student").value.trim();
-    document.getElementById("subject").value = "First lesson questionnaire: " + (name || "new student");
+  var send = document.getElementById("send");
+  var err = document.getElementById("err");
+  function fail(msg) { err.textContent = msg; err.hidden = false; send.disabled = false; send.textContent = "Send my answers"; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    if (SCRIPT_URL.indexOf("https://script.google.com/") !== 0) { fail("This form isn't connected yet. Please message Hansel directly."); return; }
+    send.disabled = true;
+    send.textContent = "Sending...";
+    fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
+      .then(function () { form.hidden = true; thanks.hidden = false; window.scrollTo(0, 0); })
+      .catch(function () { fail("Your answers didn't send. Check your internet connection and try again."); });
   });
 })();
 </script>
