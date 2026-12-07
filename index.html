@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano Studio Policy</title>
+<style>
+/* Layout: single reading column, agreement card at the end */
+:root {
+  --bg: #f3f6f7;
+  --card: #ffffff;
+  --ink: #14232b;
+  --muted: #55666e;
+  --line: #d5dfe3;
+  --accent: #1f6f78;
+  --accent-ink: #ffffff;
+  --display: Georgia, "Times New Roman", serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1a1f;
+    --card: #17262d;
+    --ink: #e8f0f2;
+    --muted: #9db0b8;
+    --line: #2b3f48;
+    --accent: #5bb5bf;
+    --accent-ink: #0b1519;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1a1f;
+  --card: #17262d;
+  --ink: #e8f0f2;
+  --muted: #9db0b8;
+  --line: #2b3f48;
+  --accent: #5bb5bf;
+  --accent-ink: #0b1519;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+  padding: 24px 16px 48px;
+}
+main { max-width: 680px; margin: 0 auto; }
+h1 {
+  font-family: var(--display);
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: 8px 0 12px;
+  text-wrap: balance;
+}
+h2 {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin: 32px 0 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  text-wrap: balance;
+}
+p { margin: 0 0 12px; }
+ul { margin: 0 0 12px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+.lead { color: var(--muted); }
+.agree {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 36px;
+}
+.agree h2 { margin: 0 0 8px; padding: 0; border: 0; }
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 16px 0;
+  cursor: pointer;
+}
+.check input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+button {
+  font: inherit;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  width: 100%;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button:focus-visible, .check:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sign { font-family: var(--display); margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hansel's Piano Studio Policy</h1>
+  <p class="lead">This policy keeps lessons running smoothly for students, parents and me. By enrolling, you agree to it.</p>
+
+  <h2>1. Lessons and schedule</h2>
+  <ul>
+    <li>Each student has a fixed weekly 45-minute slot, taught at my studio or in the student's home.</li>
+    <li>Lessons follow the school calendar. I share term dates at the start of each term.</li>
+    <li>Lessons start and end on time. Please arrive with books and practice notes.</li>
+  </ul>
+
+  <h2>2. Fees and billing</h2>
+  <p>Tuition is billed monthly, in advance, by the number of lessons in that month. Billing before the month starts keeps your child's time reserved and means I spend my time teaching, not chasing payments.</p>
+  <ul>
+    <li>Rates: $45 per 45-minute studio lesson, $50 per 45-minute in-home lesson. Each invoice lists that month's lesson dates, so a month with five lessons costs more than a month with four.</li>
+    <li>Payment is due 7 days after the invoice date.</li>
+    <li>Pay by e-Transfer using the details on your invoice, and include the student's name and the month.</li>
+    <li>I send a receipt on request.</li>
+    <li>The fee covers lesson time, lesson preparation, and the practice materials and arrangements I write for your child.</li>
+  </ul>
+
+  <h2>3. Missed, cancelled and late lessons</h2>
+  <ul>
+    <li>Cancel with at least 24 hours' notice and I will move the lesson to another open slot in the same month.</li>
+    <li>Cancellations with less than 24 hours' notice, and no-shows, are not made up and not refunded, because the time was held for your child.</li>
+    <li>Sudden illness: tell me as early as you can. I will offer a make-up where my schedule allows.</li>
+    <li>If I cancel, I will offer a make-up lesson or a credit on next month's fee.</li>
+    <li>If a student arrives late, the lesson still ends at the scheduled time.</li>
+  </ul>
+
+  <h2>4. Holidays and months with five lessons</h2>
+  <p>Lessons that fall on a public holiday are made up within the same month, so every lesson date on your invoice is a lesson your child receives.</p>
+  <ul>
+    <li>If a make-up cannot be found within the month, I will credit that lesson on next month's invoice.</li>
+    <li>Summer lessons are optional and billed the same way.</li>
+  </ul>
+
+  <h2>5. Late payment and stopping lessons</h2>
+  <ul>
+    <li>If payment has not arrived 7 days after the due date, I will send a reminder. Lessons may pause until the fee is paid.</li>
+    <li>To stop lessons, please give 30 days' written notice.</li>
+    <li>Fees paid for the current month are not refunded, unless I cancel or can no longer teach your child.</li>
+  </ul>
+
+  <h2>6. Practice and home support</h2>
+  <p>Progress comes from the days between lessons. Together we agree on a realistic practice time for your child, based on the intake questionnaire.</p>
+  <ul>
+    <li>Students practise 3 days a week for about 30 minutes each time.</li>
+    <li>Parents provide a working instrument, a quiet space, and a few minutes to check the weekly practice plan.</li>
+    <li>Students re-evaluate their own playing between lessons using the practice app I built, so they learn to hear what to fix.</li>
+    <li>If practice is not happening, tell me early. I would rather adjust the plan than let your child lose confidence.</li>
+  </ul>
+
+  <h2>7. Communication</h2>
+  <ul>
+    <li>After each lesson, I send a short update by text message or WhatsApp: what we covered, and what to practise at home before the next lesson.</li>
+    <li>I reply to messages within 1 business day.</li>
+    <li>For same-day changes, such as a cancellation, message me directly by text or WhatsApp.</li>
+    <li>I send each monthly invoice before the month starts, with the payment details.</li>
+  </ul>
+
+  <section class="agree" id="agreeBox">
+    <div id="confirm">
+      <h2>8. Agreement</h2>
+      <label class="check" for="agree">
+        <input type="checkbox" id="agree">
+        <span>I have read and agree to the Piano Studio Policy.</span>
+      </label>
+      <button type="button" id="go" disabled>Confirm</button>
+    </div>
+    <div id="thanks" hidden>
+      <h2>Thank you</h2>
+      <p>Your agreement is confirmed. I look forward to working with you and your child.</p>
+      <p class="sign">Hansel</p>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var agree = document.getElementById("agree");
+  var go = document.getElementById("go");
+  var confirmView = document.getElementById("confirm");
+  var thanks = document.getElementById("thanks");
+  agree.addEventListener("change", function () { go.disabled = !agree.checked; });
+  go.addEventListener("click", function () {
+    if (!agree.checked) { return; }
+    confirmView.hidden = true;
+    thanks.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
