@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Lesson Questionnaire</title>
+<style>
+/* Same look as the studio policy page: black header band, one card per section */
+:root {
+  --bg: #0b0b0b;
+  --card: #161616;
+  --field: #0f0f0f;
+  --ink: #f3eedf;
+  --muted: #b5ab98;
+  --line: #2e2a22;
+  --accent: #c49a4e;
+  --accent-ink: #14100a;
+  --head-bg: #000000;
+  --head-muted: #cfae74;
+  --display: Georgia, "Times New Roman", serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.head { background: var(--head-bg); padding: 44px 16px 40px; border-bottom: 3px solid var(--accent); }
+.wrap { max-width: 720px; margin: 0 auto; }
+.eyebrow { margin: 0 0 10px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--head-muted); }
+h1 { font-family: var(--display); font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.12; margin: 0 0 14px; text-wrap: balance; }
+.lead { margin: 0 0 10px; max-width: 58ch; color: var(--head-muted); font-size: 1.05rem; }
+.lead:last-child { margin-bottom: 0; }
+main { padding: 24px 16px 56px; }
+.grid { display: grid; gap: 16px; }
+.sec { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; margin: 0; min-width: 0; }
+h2 { font-family: var(--display); font-size: 1.25rem; line-height: 1.25; margin: 0 0 6px; display: flex; align-items: center; gap: 12px; }
+.num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--body); font-size: 0.9rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.note { margin: 0 0 6px; color: var(--muted); font-size: 0.95rem; }
+.q { margin-top: 18px; }
+.q > label, .q > .qt { display: block; font-weight: 600; margin-bottom: 8px; }
+.req { color: var(--accent); }
+input[type=text], input[type=email], input[type=number], textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--field);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+}
+textarea { min-height: 84px; resize: vertical; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.opts { display: grid; gap: 8px; }
+.opt { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.opt:has(input:checked) { border-color: var(--accent); }
+.opt input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+.opt:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+button { font: inherit; font-weight: 600; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 14px 20px; width: 100%; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.submit { border: 2px solid var(--accent); }
+.submit p { margin: 0 0 14px; }
+.sign { font-family: var(--display); font-size: 1.15rem; margin: 0; }
+.hp { position: absolute; left: -9999px; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) {
+  .sec { padding: 18px 16px; }
+  .head { padding: 32px 16px 28px; }
+  .row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap">
+    <p class="eyebrow">Before the first lesson</p>
+    <h1>Getting to know your child</h1>
+    <p class="lead">Piano is a long game. Progress shows over months, not weeks, and the hard stretches are where most of the growth happens.</p>
+    <p class="lead">Your answers help me plan lessons around your child, and teach them to work through challenges on their own. It takes about 10 minutes. There are no right answers.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+  <!-- tanghansel@gmail.com: the address FormSubmit sends answers to. The first submission sends a one-time confirmation email to it. -->
+  <form id="qform" class="grid" action="https://formsubmit.co/tanghansel@gmail.com" method="POST">
+    <input type="hidden" name="_subject" id="subject" value="First lesson questionnaire">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" id="next" value="">
+
+    <fieldset class="sec">
+      <h2><span class="num">1</span>About your child</h2>
+      <div class="row">
+        <div class="q"><label for="student">Student name <span class="req">*</span></label><input type="text" id="student" name="Student name" required></div>
+        <div class="q"><label for="age">Age</label><input type="number" id="age" name="Age" min="3" max="99" inputmode="numeric"></div>
+      </div>
+      <div class="row">
+        <div class="q"><label for="parent">Parent name <span class="req">*</span></label><input type="text" id="parent" name="Parent name" required></div>
+        <div class="q"><label for="email">Parent email <span class="req">*</span></label><input type="email" id="email" name="email" required></div>
+      </div>
+      <div class="q"><label for="q1a">Has your child played an instrument or taken music lessons before? What, and for how long?</label><textarea id="q1a" name="Previous music experience"></textarea></div>
+      <div class="q"><label for="q1b">What other activities fill their week (sports, tutoring, clubs)?</label><textarea id="q1b" name="Other activities"></textarea></div>
+      <div class="q"><label for="q1c">What does your child really enjoy doing?</label><textarea id="q1c" name="What they enjoy"></textarea></div>
+    </fieldset>
+
+    <fieldset class="sec">
+      <h2><span class="num">2</span>Daily routine and practice</h2>
+      <div class="q"><label for="q2a">What does a typical weekday look like after school?</label><textarea id="q2a" name="Typical weekday"></textarea></div>
+      <div class="q"><label for="q2b">When in the day could practice realistically fit?</label><input type="text" id="q2b" name="Best practice time"></div>
+      <div class="q"><span class="qt">How much practice is realistic on most days?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Realistic practice" value="10 to 15 minutes">10 to 15 minutes</label>
+          <label class="opt"><input type="radio" name="Realistic practice" value="15 to 30 minutes">15 to 30 minutes</label>
+          <label class="opt"><input type="radio" name="Realistic practice" value="30 minutes or more">30 minutes or more</label>
+        </div>
+      </div>
+      <div class="q"><span class="qt">What instrument is at home?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Instrument at home" value="Acoustic piano">Acoustic piano</label>
+          <label class="opt"><input type="radio" name="Instrument at home" value="Digital piano (88 weighted keys)">Digital piano (88 weighted keys)</label>
+          <label class="opt"><input type="radio" name="Instrument at home" value="Keyboard">Keyboard</label>
+          <label class="opt"><input type="radio" name="Instrument at home" value="None yet">None yet</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="sec">
+      <h2><span class="num">3</span>Goals and commitment</h2>
+      <div class="q"><label for="q3a">Why piano, and why now? Whose idea was it (child, parent, both)?</label><textarea id="q3a" name="Why piano"></textarea></div>
+      <div class="q"><label for="q3b">What would you love your child to be able to do after one year of lessons?</label><textarea id="q3b" name="One-year goal"></textarea></div>
+      <div class="q"><span class="qt">Are you interested in exams (such as RCM)?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Exams" value="Yes, exams">Yes, exams</label>
+          <label class="opt"><input type="radio" name="Exams" value="Mostly playing for fun">Mostly playing for fun</label>
+          <label class="opt"><input type="radio" name="Exams" value="Not sure yet">Not sure yet</label>
+        </div>
+      </div>
+      <div class="q"><label for="q3d">Progress on piano shows over months, not weeks. How do you see your family keeping your child going during the slow stretches?</label><textarea id="q3d" name="Keeping going in slow stretches"></textarea></div>
+    </fieldset>
+
+    <fieldset class="sec">
+      <h2><span class="num">4</span>Handling challenges</h2>
+      <div class="q"><span class="qt">When something gets hard (homework, a sport, a game), what does your child usually do?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="When things get hard" value="Keeps trying on their own">Keeps trying on their own</label>
+          <label class="opt"><input type="radio" name="When things get hard" value="Gets frustrated, then comes back to it">Gets frustrated, then comes back to it</label>
+          <label class="opt"><input type="radio" name="When things get hard" value="Asks a parent for help right away">Asks a parent for help right away</label>
+          <label class="opt"><input type="radio" name="When things get hard" value="Wants to stop or move on">Wants to stop or move on</label>
+        </div>
+      </div>
+      <div class="q"><label for="q4b">What helps them push through when they're stuck?</label><textarea id="q4b" name="What helps them push through"></textarea></div>
+      <div class="q"><label for="q4c">How do they react to correction or feedback?</label><textarea id="q4c" name="Reaction to feedback"></textarea></div>
+      <div class="q"><label for="q4d">When your child asks you to help with something hard, what do you usually do?</label><textarea id="q4d" name="How parent helps"></textarea></div>
+      <div class="q"><span class="qt">I'll teach your child to try a few steps on their own before asking for help. Are you comfortable holding back a little at home so they can practise this?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="OK to hold back" value="Yes">Yes</label>
+          <label class="opt"><input type="radio" name="OK to hold back" value="I'd like to talk about it first">I'd like to talk about it first</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="sec">
+      <h2><span class="num">5</span>Music they love</h2>
+      <div class="q"><label for="q5a">Favourite songs, artists or shows with music they like</label><textarea id="q5a" name="Favourite music"></textarea></div>
+      <div class="q"><label for="q5b">Is there a song they'd love to learn to play?</label><input type="text" id="q5b" name="Dream song"></div>
+      <div class="q"><label for="q5c">Does anyone else at home play or listen to music a lot?</label><input type="text" id="q5c" name="Music at home"></div>
+    </fieldset>
+
+    <fieldset class="sec">
+      <h2><span class="num">6</span>Technology</h2>
+      <p class="note">Students record their practice and review it in an app I built, so they learn to hear their own progress.</p>
+      <div class="q"><span class="qt">What devices can your child use for practice?</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="Devices" value="Phone">Phone</label>
+          <label class="opt"><input type="checkbox" name="Devices" value="Tablet">Tablet</label>
+          <label class="opt"><input type="checkbox" name="Devices" value="Computer">Computer</label>
+        </div>
+      </div>
+      <div class="q"><span class="qt">Are you comfortable with your child recording practice and reviewing it in the app?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="OK with recording and app" value="Yes">Yes</label>
+          <label class="opt"><input type="radio" name="OK with recording and app" value="I have questions">I have questions</label>
+        </div>
+      </div>
+      <div class="q"><label for="q6c">Any screen-time rules I should respect?</label><input type="text" id="q6c" name="Screen-time rules"></div>
+      <div class="q"><span class="qt">Best way to send you lesson updates</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Preferred contact" value="Email">Email</label>
+          <label class="opt"><input type="radio" name="Preferred contact" value="WhatsApp">WhatsApp</label>
+          <label class="opt"><input type="radio" name="Preferred contact" value="Text message">Text message</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="sec">
+      <h2><span class="num">7</span>Anything else</h2>
+      <div class="q"><label for="q7a">Is there anything about how your child learns that would help me teach them well?</label><textarea id="q7a" name="How they learn"></textarea></div>
+      <div class="q"><label for="q7b">Anything else you'd like me to know?</label><textarea id="q7b" name="Anything else"></textarea></div>
+    </fieldset>
+
+    <section class="sec submit">
+      <p>Thank you for taking the time. I read every answer before the first lesson.</p>
+      <button type="submit">Send my answers</button>
+    </section>
+  </form>
+
+  <section class="sec submit" id="thanks" hidden>
+    <h2>Thank you</h2>
+    <p>Your answers are on their way to me. I'll bring them to our first lesson.</p>
+    <p class="sign">Hansel</p>
+  </section>
+  </div>
+</main>
+<script>
+(function () {
+  var form = document.getElementById("qform");
+  var thanks = document.getElementById("thanks");
+  var base = location.href.split("?")[0].split("#")[0];
+  document.getElementById("next").value = base + "?sent=1";
+  if (new URLSearchParams(location.search).get("sent") === "1") {
+    form.hidden = true;
+    thanks.hidden = false;
+  }
+  form.addEventListener("submit", function () {
+    var name = document.getElementById("student").value.trim();
+    document.getElementById("subject").value = "First lesson questionnaire: " + (name || "new student");
+  });
+})();
+</script>
+</body>
+</html>
