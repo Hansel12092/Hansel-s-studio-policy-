@@ -12,7 +12,7 @@ const FIELDS = [
   // 1. About your child
   'Student name', 'Age', 'Previous music experience', 'Other activities', 'What they enjoy',
   // 2. Contact details
-  'Parent name', 'Parent phone', 'Parent email', 'Lesson type', 'Second parent',
+  'Parent name', 'Parent phone', 'Parent email', 'Second parent',
   'OK to message', 'OK with lesson updates',
   // 3. Daily routine and practice
   'Typical weekday', 'Best practice time', 'Realistic practice', 'Instrument at home',
@@ -40,14 +40,13 @@ function doPost(e) {
     sheet.appendRow([new Date()].concat(FIELDS.map(value)));
 
     const student = value('Student name') || 'new student';
-    const lessonType = value('Lesson type');
     const body = FIELDS
       .filter(function (name) { return value(name) !== ''; })
       .map(function (name) { return name + ':\n' + value(name); })
       .join('\n\n');
     const message = {
       to: NOTIFY_EMAIL,
-      subject: 'New student questionnaire: ' + student + (lessonType ? ' (' + lessonType + ')' : ''),
+      subject: 'New student questionnaire: ' + student,
       body: body + '\n\nAll answers: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
     };
     // Hitting Reply in Gmail goes straight to the parent.
@@ -99,6 +98,6 @@ function readParams(e) {
 function testSetup() {
   doPost({ parameters: {
     'Student name': ['Test student'], 'Parent name': ['Test parent'],
-    'Parent phone': ['604-555-0100'], 'Lesson type': ['In-home']
+    'Parent phone': ['604-555-0100']
   } });
 }
