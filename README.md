@@ -7,9 +7,19 @@ Two pages for families, served with GitHub Pages:
 | Studio policy | `index.html` | https://hansel12092.github.io/Hansel-s-studio-policy-/ |
 | New student questionnaire | `questionnaire.html` | https://hansel12092.github.io/Hansel-s-studio-policy-/questionnaire.html |
 
+## How families get the questionnaire
+
+I don't have a family's email or phone number before the first lesson, so nothing is sent ahead of time.
+
+1. At the first lesson, the parent scans the QR code (`questionnaire-qr.png`, printed or on my phone).
+2. They fill in the form on their phone while the lesson is going on. It takes about 10 minutes, and answers stay saved on their phone if they stop partway.
+3. Their answers, including their email and mobile number, arrive in the Sheet and my inbox. From then on I have their contact details.
+
+The QR code opens the questionnaire link above. It only needs remaking if that link changes. Print it at least 3 cm wide.
+
 ## How the questionnaire works
 
-1. A parent fills in `questionnaire.html` (or scans the QR code).
+1. A parent fills in `questionnaire.html`.
 2. The page sends the answers to a Google Apps Script web app (`SCRIPT_URL` in the page).
 3. The script (`apps-script/Code.gs`) adds a row to the **Responses** tab of the "Parent questionnaire" Google Sheet and emails Hansel. Replying to that email goes to the parent.
 
