@@ -39,7 +39,7 @@ h2 { font-family: var(--display); font-size: 1.25rem; line-height: 1.25; margin:
 .q { margin-top: 18px; }
 .q > label, .q > .qt { display: block; font-weight: 600; margin-bottom: 8px; }
 .req { color: var(--accent); }
-input[type=text], input[type=email], input[type=number], textarea {
+input[type=text], input[type=email], input[type=number], input[type=tel], textarea {
   width: 100%; font: inherit; color: var(--ink); background: var(--field);
   border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
 }
@@ -93,7 +93,36 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     </fieldset>
 
     <fieldset class="sec">
-      <h2><span class="num">2</span>Daily routine and practice</h2>
+      <h2><span class="num">2</span>Contact numbers</h2>
+      <p class="note">I use these to send lesson updates, schedule changes and invoices.</p>
+      <div class="row">
+        <div class="q"><label for="phone">Parent mobile number <span class="req">*</span></label><input type="tel" id="phone" name="Parent phone" inputmode="tel" autocomplete="tel" required></div>
+        <div class="q"><label for="times">Best times to reach you</label><input type="text" id="times" name="Best times to reach"></div>
+      </div>
+      <div class="q"><span class="qt">Is this number on WhatsApp?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="Phone on WhatsApp" value="Yes">Yes</label>
+          <label class="opt"><input type="radio" name="Phone on WhatsApp" value="No">No</label>
+        </div>
+      </div>
+      <div class="q"><label for="second">Second parent or guardian (optional): name and mobile number</label><input type="text" id="second" name="Second parent"></div>
+      <div class="q"><label for="emerg">Emergency contact if I cannot reach you during a lesson: name, relationship and number</label><input type="text" id="emerg" name="Emergency contact"></div>
+      <div class="q"><span class="qt">May I send lesson updates, schedule changes and invoices to this number?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="OK to message" value="Yes">Yes</label>
+          <label class="opt"><input type="radio" name="OK to message" value="Please use email only">Please use email only</label>
+        </div>
+      </div>
+      <div class="q"><span class="qt">After each lesson I send a short update: what we covered and what to practise at home. Are you happy to receive these?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="OK with lesson updates" value="Yes">Yes</label>
+          <label class="opt"><input type="radio" name="OK with lesson updates" value="No">No</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="sec">
+      <h2><span class="num">3</span>Daily routine and practice</h2>
       <div class="q"><label for="q2a">What does a typical weekday look like after school?</label><textarea id="q2a" name="Typical weekday"></textarea></div>
       <div class="q"><label for="q2b">When in the day could practice realistically fit?</label><input type="text" id="q2b" name="Best practice time"></div>
       <div class="q"><span class="qt">How much practice is realistic on most days?</span>
@@ -114,7 +143,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     </fieldset>
 
     <fieldset class="sec">
-      <h2><span class="num">3</span>Goals and commitment</h2>
+      <h2><span class="num">4</span>Goals and commitment</h2>
       <div class="q"><label for="q3a">Why piano, and why now? Whose idea was it (child, parent, both)?</label><textarea id="q3a" name="Why piano"></textarea></div>
       <div class="q"><label for="q3b">What would you love your child to be able to do after one year of lessons?</label><textarea id="q3b" name="One-year goal"></textarea></div>
       <div class="q"><span class="qt">Are you interested in exams (such as RCM)?</span>
@@ -128,7 +157,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     </fieldset>
 
     <fieldset class="sec">
-      <h2><span class="num">4</span>Handling challenges</h2>
+      <h2><span class="num">5</span>Handling challenges</h2>
       <div class="q"><span class="qt">When something gets hard (homework, a sport, a game), what does your child usually do?</span>
         <div class="opts">
           <label class="opt"><input type="radio" name="When things get hard" value="Keeps trying on their own">Keeps trying on their own</label>
@@ -149,14 +178,14 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     </fieldset>
 
     <fieldset class="sec">
-      <h2><span class="num">5</span>Music they love</h2>
+      <h2><span class="num">6</span>Music they love</h2>
       <div class="q"><label for="q5a">Favourite songs, artists or shows with music they like</label><textarea id="q5a" name="Favourite music"></textarea></div>
       <div class="q"><label for="q5b">Is there a song they'd love to learn to play?</label><input type="text" id="q5b" name="Dream song"></div>
       <div class="q"><label for="q5c">Does anyone else at home play or listen to music a lot?</label><input type="text" id="q5c" name="Music at home"></div>
     </fieldset>
 
     <fieldset class="sec">
-      <h2><span class="num">6</span>Technology</h2>
+      <h2><span class="num">7</span>Technology</h2>
       <p class="note">Students record their practice and review it in an app I built, so they learn to hear their own progress.</p>
       <div class="q"><span class="qt">What devices can your child use for practice?</span>
         <div class="opts">
@@ -182,7 +211,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     </fieldset>
 
     <fieldset class="sec">
-      <h2><span class="num">7</span>Anything else</h2>
+      <h2><span class="num">8</span>Anything else</h2>
       <div class="q"><label for="q7a">Is there anything about how your child learns that would help me teach them well?</label><textarea id="q7a" name="How they learn"></textarea></div>
       <div class="q"><label for="q7b">Anything else you'd like me to know?</label><textarea id="q7b" name="Anything else"></textarea></div>
     </fieldset>

@@ -16,7 +16,10 @@ const FIELDS = [
   'How parent helps', 'OK to hold back',
   'Favourite music', 'Dream song', 'Music at home',
   'Devices', 'OK with recording and app', 'Screen-time rules', 'Preferred contact',
-  'How they learn', 'Anything else'
+  'How they learn', 'Anything else',
+  // Added later, kept at the end so existing columns stay in place.
+  'Parent phone', 'Phone on WhatsApp', 'Best times to reach', 'Second parent',
+  'Emergency contact', 'OK to message', 'OK with lesson updates'
 ];
 
 function doPost(e) {
@@ -31,9 +34,13 @@ function doPost(e) {
     if (!sheet) {
       sheet = ss.insertSheet(SHEET_NAME);
     }
+    const header = ['Submitted'].concat(FIELDS);
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(['Submitted'].concat(FIELDS));
+      sheet.appendRow(header);
       sheet.setFrozenRows(1);
+    } else {
+      // Keeps the header row in step when fields are added.
+      sheet.getRange(1, 1, 1, header.length).setValues([header]);
     }
     sheet.appendRow([new Date()].concat(FIELDS.map(value)));
 
