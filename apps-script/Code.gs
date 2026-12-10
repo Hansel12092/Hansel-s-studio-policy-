@@ -18,8 +18,7 @@ const FIELDS = [
   'Devices', 'OK with recording and app', 'Screen-time rules', 'Preferred contact',
   'How they learn', 'Anything else',
   // Added later, kept at the end so existing columns stay in place.
-  'Parent phone', 'Phone on WhatsApp', 'Best times to reach', 'Second parent',
-  'Emergency contact', 'OK to message', 'OK with lesson updates'
+  'Parent phone', 'Second parent', 'OK to message', 'OK with lesson updates'
 ];
 
 function doPost(e) {
