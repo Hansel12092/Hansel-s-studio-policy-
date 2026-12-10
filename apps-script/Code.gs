@@ -13,7 +13,7 @@ const FIELDS = [
   'Student name', 'Age', 'Previous music experience', 'Other activities', 'What they enjoy',
   // 2. Contact details
   'Parent name', 'Parent phone', 'Parent email', 'Second parent',
-  'OK to message', 'OK with lesson updates',
+  'OK with lesson updates',
   // 3. Daily routine and practice
   'Typical weekday', 'Best practice time', 'Realistic practice', 'Instrument at home',
   // 4. Goals and commitment
